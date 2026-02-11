@@ -20,33 +20,42 @@ class ContactController extends AbstractController
         ValidatorInterface $validator
     ): JsonResponse
     {
-        $data = json_decode($request->getContent(), true);
+        try {
+            $data = json_decode($request->getContent(), true);
 
-        if (!$data) {
-            return $this->json(['error' => 'Invalid JSON'], 400);
-        }
-
-        $contactRequest = new ContactRequest();
-        $contactRequest->setName($data['name'] ?? '');
-        $contactRequest->setEmail($data['email'] ?? '');
-        $contactRequest->setSubject($data['subject'] ?? '');
-        $contactRequest->setMessage($data['message'] ?? '');
-        $contactRequest->setStatus('new');
-        $contactRequest->setCreatedAt(new \DateTimeImmutable());
-
-        $errors = $validator->validate($contactRequest);
-
-        if (count($errors) > 0) {
-            $errorMessages = [];
-            foreach ($errors as $error) {
-                $errorMessages[] = $error->getMessage();
+            if (!$data) {
+                return $this->json(['error' => 'Invalid JSON'], 400);
             }
-            return $this->json(['errors' => $errorMessages], 400);
+
+            $contactRequest = new ContactRequest();
+            $contactRequest->setName($data['name'] ?? '');
+            $contactRequest->setEmail($data['email'] ?? '');
+            $contactRequest->setPhoneNumber($data['phoneNumber'] ?? null);
+            $contactRequest->setSubject($data['subject'] ?? '');
+            $contactRequest->setMessage($data['message'] ?? '');
+            $contactRequest->setStatus('new');
+            $contactRequest->setCreatedAt(new \DateTimeImmutable());
+
+            $errors = $validator->validate($contactRequest);
+
+            if (count($errors) > 0) {
+                $errorMessages = [];
+                foreach ($errors as $error) {
+                    $errorMessages[] = $error->getMessage();
+                }
+                return $this->json(['errors' => $errorMessages], 400);
+            }
+
+            $entityManager->persist($contactRequest);
+            $entityManager->flush();
+
+            return $this->json(['message' => 'Anfrage erfolgreich gesendet!'], 201);
+        } catch (\Throwable $e) {
+            return $this->json([
+                'error' => 'Internal Server Error',
+                'details' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ], 500);
         }
-
-        $entityManager->persist($contactRequest);
-        $entityManager->flush();
-
-        return $this->json(['message' => 'Anfrage erfolgreich gesendet!'], 201);
     }
 }

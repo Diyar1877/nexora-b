@@ -20,6 +20,9 @@ class ContactRequest
     #[ORM\Column(length: 255)]
     private ?string $email = null;
 
+    #[ORM\Column(length: 50, nullable: true)]
+    private ?string $phoneNumber = null;
+
     #[ORM\Column(type: Types::TEXT)]
     private ?string $subject = null;
 
@@ -54,6 +57,18 @@ class ContactRequest
     public function setEmail(string $email): static
     {
         $this->email = $email;
+
+        return $this;
+    }
+
+    public function getPhoneNumber(): ?string
+    {
+        return $this->phoneNumber;
+    }
+
+    public function setPhoneNumber(?string $phoneNumber): static
+    {
+        $this->phoneNumber = $phoneNumber;
 
         return $this;
     }
