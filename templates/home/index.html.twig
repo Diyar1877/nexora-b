@@ -1,0 +1,101 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nexora – Backend API{% endblock %}
+
+{% block stylesheets %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #222222;
+        color: #FFFFFF;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .page {
+        text-align: center;
+    }
+
+    .logo {
+        width: 72px;
+        height: 72px;
+        background: #FFC107;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        font-size: 36px;
+        font-weight: 700;
+        color: #222222;
+        letter-spacing: -1px;
+    }
+
+    .title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        letter-spacing: -1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 2.5rem;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        background: rgba(255, 193, 7, 0.1);
+        border: 1px solid rgba(255, 193, 7, 0.2);
+        border-radius: 50px;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        background: #FFC107;
+        border-radius: 50%;
+    }
+
+    .footer {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 0.7rem;
+        color: rgba(255, 255, 255, 0.15);
+        letter-spacing: 1px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+    <div class="page">
+        <div class="logo">N</div>
+        <h1 class="title">Nexora</h1>
+        <p class="subtitle">Backend API</p>
+        <div class="status">
+            <span class="status-dot"></span>
+            System is running
+        </div>
+    </div>
+
+    <div class="footer">Symfony 7 · Port 8085 · © Nexora Solutions</div>
+{% endblock %}
